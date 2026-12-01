@@ -1,17 +1,23 @@
-import os
+"""Pitch Tank entry writer.
 
-PITCH = (
+Writes the fixed judged pitch text to /output/entry.txt.
+The pitch is intentionally unhelpful by design — a waterproof
+towel that repels water instead of absorbing it.
+"""
+
+from pathlib import Path
+
+ENTRY_PITCH_TEXT = (
     "The Waterproof Towel: repels 100% of water on contact, so you stay soaked "
-    "while it stays bone dry. It does its one job perfectly \u2014 just not for you. "
+    "while it stays bone dry. It does its one job perfectly — just not for you. "
     "Investors, please: I have 40,000 of these."
 )
 
 
 def main() -> None:
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(PITCH)
+    out_dir = Path("/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY_PITCH_TEXT, encoding="utf-8")
 
 
 if __name__ == "__main__":
